@@ -176,7 +176,7 @@ projekt si/
 ├── README.md                 ← jak uruchomić
 ├── docker-compose.yml        ← docker compose up --build
 ├── package.json              ← skrypty npm (dev, api, testy)
-├── docs/                     ← ten plik, problem, dane, karta
+├── docs/                     ← ten plik, problem, dane
 ├── docker/                   ← Dockerfile.api, Dockerfile.web, nginx.conf
 ├── packages/core/            ← SILNIK (Python)
 ├── apps/api/                 ← API (FastAPI)
@@ -190,7 +190,6 @@ projekt si/
 | `PROJEKT.md`          | ten plik — co robimy i kto co robi     |
 | `problem.md`          | użytkownik, decyzja, wymagania         |
 | `data.md`             | PSE, Open-Meteo, licencje              |
-| `Karta_projektu.docx` | karta przedmiotu (imiona, numer grupy) |
 
 ### 3.2. Silnik (`packages/core/src/heating_optimizer/`)
 
@@ -512,7 +511,7 @@ GUI i dokumentacja końcowa — Twoje.
 
 - `apps/web/src/features/overrides/` (albo analogiczna nazwa)
 - `apps/web/src/features/export/` (może być jeden katalog `features/plan-tools/`)
-- ten plik (`docs/PROJEKT.md`) i `docs/Karta_projektu.docx` — imiona, numer grupy
+- ten plik (`docs/PROJEKT.md`) — imiona, numer grupy (karta projektu nie jest publikowana w repozytorium)
 - krótka ściągawka demo, np. `docs/DEMO.md` (nowy plik, nie rozpychaj karty)
 
 Czego nie ruszasz: `optimizer.py`, parsera PSE, wykresów (Osoba 1 je trzyma).
@@ -595,3 +594,4 @@ Dopisujemy tutaj, nie tylko ustnie. Brak wiersza = decyzja nie obowiązuje.
 | 2026-10-19 | wymuszenia godzin + eksport planu + kartę/ściągawkę                                                                     | Silnik już ma `overrides`; GUI i dokumentacja końcowa były dziurą |
 | 2026-10-19 | Nowe feature’y (live data, compare, sensitivity, overrides/export) = nowe katalogi, sklejenie w `App.tsx` przez Osobę 1 | Żeby nikt nie nadpisywał cudzego layoutu                          |
 | 2026-11-03 | `/api/sensitivity`: nowe pole `dp_max_temp_c` (najwyższa temperatura planu DP) w `schemas.py` i `types.ts`; GUI pokazuje je i ostrzega, gdy DP nie dochodzi do `T_max` | Przy paśmie 21,0–22,5 °C wynik nie zależy od `max_overshoot` — bez tej kolumny wyglądało to na błąd |
+| 2026-11-28 | `docs/Karta_projektu.docx` usunięta z repozytorium | Instrukcja Lab 8: karty projektu nie publikujemy; karta jest oddawana prowadzącemu osobno |

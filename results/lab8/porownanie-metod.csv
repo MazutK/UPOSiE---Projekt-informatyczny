@@ -1,0 +1,9 @@
+scenariusz,method,cost_pln,energy_kwh,heating_hours,hours_below_t_min,min_temp_c,saving_pct
+doba_szczyt_wieczorny,dp,8.625,16.5,11,0,21.18,61.74
+doba_szczyt_wieczorny,termostat,22.545,24.0,16,5,20.65,0.0
+doba_szczyt_wieczorny,zachlanna,10.575,16.5,11,4,20.6,53.09
+doba_szczyt_wieczorny,progowo,19.845,16.5,11,11,20.6,11.98
+doba_live,dp,5.3469,9.0,6,0,21.02,52.06
+doba_live,termostat,11.1525,15.0,10,4,20.65,0.0
+doba_live,zachlanna,7.0412,12.0,8,0,21.02,36.86
+doba_live,progowo,6.9665,9.0,6,7,20.65,37.53

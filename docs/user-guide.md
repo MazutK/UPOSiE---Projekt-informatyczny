@@ -149,6 +149,8 @@ ukośnik `\` (np. `wyniki\plan.csv`), w tabeli niżej zapisano je z `/`.
 | `Błąd: t_min must not be greater than t_max` | `--t-min` większe niż `--t-max` | poprawić pasmo komfortu |
 | `Błąd: override hour 30 is outside 0..23` | godzina w `--override` spoza doby | podać godzinę 0–23 |
 | `error: argument --override: oczekiwano GODZINA=0/1, otrzymano 'abc'` | zły format `--override` (kod 2) | użyć formatu np. `6=1` |
+| `error: argument --t-min: temperatura musi być skończoną liczbą, otrzymano 'nan'` | `nan` lub `inf` jako temperatura w `--t-min`, `--t-max`, `--t-start` (kod 2, Issue #13) | podać zwykłą liczbę, np. `21.0` |
+| `error: argument --t-min: expected one argument` | wartość ujemna podana po spacji, np. `--t-min -5` (argparse bierze ją za nazwę opcji) | podać ze znakiem `=`: `--t-min=-5` |
 
 W GUI te same błędy wyświetlają się jako komunikat zwrócony przez API (HTTP 404: nie znaleziono
 scenariusza, 422: niepoprawne dane, 502: błąd pobierania danych publicznych).
@@ -162,3 +164,19 @@ python -m pytest -v
 Testy uruchamiają się też automatycznie w GitHub Actions przy każdym `push` i `pull_request`
 (`.github/workflows/check.yml`). Raport (`test-report`) można pobrać ze strony przebiegu w zakładce
 **Actions**. Plan testów i wyniki: [`tests.md`](tests.md).
+
+## 7. Ograniczenia
+
+- **Jeden budynek referencyjny.** Parametry modelu (`parametry.json`) pochodzą z jednego domu; wynik nie opisuje
+  konkretnego mieszkania użytkownika.
+- **Idealna prognoza.** Doby archiwalne mają znane z góry ceny i pogodę, więc oszczędność jest raczej górną granicą.
+  Wynik jednej doby to nie oszczędność miesięczna ani roczna ([`experiment.md` §8](experiment.md#8-wnioski-i-ograniczenia)).
+- **Program nie steruje grzałką** — tylko podpowiada plan.
+- **Termostat nie uwzględnia wymuszeń godzin**, więc przy aktywnych wymuszeniach porównanie nie jest symetryczne (GUI o tym informuje).
+- **Wiersz poleceń nie sprawdza zakresu pasma** (np. `--t-min 40` liczy się bez błędu), a API przyjmuje tylko 5–30 °C (B2).
+- **Nazwa eksportowanego planu nie zawiera daty doby live** (B4); data jest w komunikacie pod przyciskiem *Pobierz dobę*.
+- **Nowa doba live na liście scenariuszy** pojawia się po odświeżeniu strony.
+- **Docker bez internetu:** *Pobierz dobę* nie ma próbki offline i zostaje poprzednia doba (B7).
+- **Źródła danych:** ceny RCE — PSE S.A.; pogoda — [Open-Meteo.com](https://open-meteo.com/) (licencja CC BY 4.0).
+
+Pełna lista znanych błędów: [`tests.md` §7](tests.md#7-znane-błędy-i-ograniczenia).
