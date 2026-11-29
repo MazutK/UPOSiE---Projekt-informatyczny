@@ -256,3 +256,53 @@ _Sebastian Rączka._
 **Ograniczenia oceny:** jedna doba archiwalna i jeden model budynku; plan przy idealnej prognozie;
 pomiar czasu w środowisku wirtualnym; GUI i zewnętrzne API (PSE, Open-Meteo) sprawdzane tylko ręcznie.
 Przejście testów nie oznacza pełnej użyteczności w warunkach rzeczywistych (U1).
+
+
+## 8. Podsumowanie testów i dziennik zmian 
+
+_Patryk Uchman._
+
+### 8.1. Wyniki testów, commit i statusy wymagań
+
+* **Polecenie testowe i wynik:** `python -m pytest` — `128 passed, 1 warning` (zgodnie z sekcjami 2.2, 4.3 i 5.2 pliku `docs/tests.md`, na bazie `tests_2.md`).
+* **Commit odniesienia:** `9de537d` (tag `v1.0.0` po scaleniu PR #22; odbiór ze świeżego klonu potwierdzony w Issue #24); wcześniejsze przebiegi `pytest` z Lab 7 raportowane na commitach `12c1a95`, `c02b614`, `7b1a752`, `2eca744` oraz weryfikacja raportu na `791545e`.
+* **Miara całego przepływu:** pełna analiza UC-01 (wczytanie/walidacja doby, DP, termostat; bez HTTP i GUI, 24 h, `doba-live.csv` MD5 `729ecf79…`, `T_min` 21,0 °C, `T_max` 22,5 °C, `T_start` 21,8 °C, `parametry.json`): mediana `0,0033 s` (VM Linux, commit `5775572`) oraz `0,0046 s` (Windows, commit `b639c98`) przy kryterium ≤ 1 s (sekcja 3); czas żądania `POST /api/optimize` nie był mierzony osobno.
+* **Otwarte błędy:** B2–B7 opisane w sekcji 7 (`docs/tests.md`), m.in. zakresy pasma w CLI (B2), brak `data_date` w odpowiedzi `/api/optimize` / nazwa eksportu (B4), nieaktualny `docs/diagrams/granice.png` (B5), brak wymuszeń w wariancie termostatu (B6) oraz brak `data/raw/` w obrazie Dockera przy braku sieci (B7).
+
+| ID | Wymaganie (`docs/problem.md`) | Status | Dowód |
+|---|---|---|---|
+| R1 | Plan ogrzewania na kolejne 24 h | **spełnione** | TC-01, TC-06, TC-07, TC-08, TC-09, TC-10 (`docs/tests.md` §2.1, §5) |
+| R2 | Uwzględnienie cen energii elektrycznej | **spełnione** | TC-05, TC-01 (`docs/tests.md` §2.1, §5) |
+| R3 | Temperatura w zadanym paśmie komfortu | **spełnione** (na próbce: 1 doba, model referencyjny) | TC-01, TC-03, TC-04, TC-08, TC-11, `docs/tests.md` §4.2, §5 |
+| R4 | Porównanie z klasycznym termostatem | **spełnione** | TC-02, TC-08, TC-09, `docs/tests.md` §4.2, §5 |
+| R5 | Publicznie dostępne dane pogodowe z udokumentowanego źródła | **niesprawdzone** (w Lab 7 bez testów cudzych API; pobranie na żywo sprawdzane ręcznie w Lab 6) | `docs/implementation.md` p. 2, `docs/tests.md` §5 |
+| R6 | Prognozowany koszt w zł | **spełnione** (CLI, API); GUI sprawdzane ręcznie | TC-01, TC-02, TC-08, TC-09 (`docs/tests.md` §5) |
+
+### 8.2. Tabela 3 najważniejszych stwierdzeń dla raportu
+
+| Stwierdzenie | Co je potwierdza (plik/test) | Czego nie można wywnioskować |
+|---|---|---|
+| Dla doby 2026-10-13 (24 h, `T_min` 21,0 °C, `T_max` 22,5 °C, `T_start` 21,8 °C, grzałka 1,5 kW, opóźnienie 2 h, `parametry.json`, dane `data/processed/doba-live.csv` MD5 `729ecf79df5d39a3ef5e9c64d8be77fe`) plan DP osiąga koszt **5,3469 zł** (9,0 kWh, **0 h** poniżej `T_min`) wobec **11,1525 zł** (15,0 kWh, **4 h** poniżej `T_min`) dla termostatu, co daje oszczędność **5,8056 zł** (**52,06 %**). | `results/lab4/comparison.csv`, `results/lab7/quality.csv`, `scripts/check_lab4.py` (`K1–K7`), TC-01, TC-02 | Oszczędności w całym sezonie grzewczym lub w innych lokalizacjach/budynkach; realnych oszczędności przy nieidealnej prognozie cen i pogody ani wpływu samego opóźnienia grzania względem termostatu. |
+| W analizie wrażliwości dla tej samej doby (24 h, dane MD5 `729ecf79df5d39a3ef5e9c64d8be77fe`, `parametry.json`) przy podniesieniu `T_min` do **21,5 °C** plan DP nadal utrzymuje **0 h** poniżej `T_min` z kosztem **7,2809 zł** (12,0 kWh) wobec **11,3871 zł** (15,0 kWh, **5 h** poniżej `T_min`) dla termostatu, zachowując oszczędność **4,1063 zł** (**36,06 %**). | `results/lab4/sensitivity/comparison.csv`, `results/lab7/quality.csv`, `scripts/check_lab4.py` | Zachowania modelu przy zmianie innych parametrów budynku, w warunkach silnego mrozu na danych rzeczywistych lub przy płaskiej taryfie cenowej. |
+| Pełna analiza UC-01 dla 24 h (1 doba, dane MD5 `729ecf79df5d39a3ef5e9c64d8be77fe`, `parametry.json`, bez HTTP i GUI; 5 powtórzeń po rozgrzaniu) ma medianę **0,0033 s** (VM Linux, commit `5775572`) oraz **0,0046 s** (Windows, commit `b639c98`), mieszcząc się w kryterium ≤ 1 s. | `results/lab7/timing-summary.csv`, `results/lab7/komputer-seba/timing-summary.csv`, `docs/tests.md` §3 | Czasu odpowiedzi pełnego interfejsu GUI w przeglądarce oraz liniowego skalowania czasu dla dłuższych horyzontów (dla 240 h mediana rośnie do 1,2446 s / 1,4416 s). |
+
+### 8.3. Audyt gotowości Lab 1–8
+
+| Etap | Link do dowodu / stan w repozytorium lub opis braku |
+|---|---|
+| Lab 1 | Dokumentacja i historia commitów w repozytorium (`docs/`, `git log` na `main`). |
+| Lab 2 | Dokumentacja i historia commitów w repozytorium (`docs/`, `git log` na `main`). |
+| Lab 3 | `docs/data.md`, `docs/data-dictionary.md`, `docs/processing.md`, `scripts/prepare_data.py`, `scripts/check_data.py`. |
+| Lab 4 | `docs/experiment.md`, `scripts/compare_methods.py`, `scripts/check_lab4.py`, `results/lab4/comparison.csv`, `results/lab4/sensitivity/comparison.csv`. |
+| Lab 5 | `docs/architecture.md`, `docs/decisions/001-storage.md`, `docs/diagrams/`. |
+| Lab 6 | `docs/implementation.md`, integracja silnika/CLI/API/GUI, walidacje i obsługa błędów (`Z-01`–`Z-10`, `P-01`–`P-02`). |
+| Lab 7 | `docs/tests.md` (§1–§7), `tests/test_logic.py`, `tests/test_integration.py`, `scripts/measure_lab7.py`, `scripts/compare_lab7.py`, `results/lab7/`. |
+| Lab 8 | `docs/report.md`, `docs/user-guide.md`, `docs/presentation.md`, `presentation/slides.pdf`, tag `v1.0.0` na `9de537d` (PR #22), odbiór w Issue #24. |
+
+### 8.4. Dziennik zmian po wydaniu `v1.0.0`
+
+| Data | Commit / tag | Zakres | Uwagi / dowód |
+|---|---|---|---|
+| 2026-11-29 | `9de537d` (`v1.0.0`, PR #22) | Wpis dziennika po wydaniu `v1.0.0` | Tag `v1.0.0` założony na `9de537d` po scaleniu PR #22; odbiór ze świeżego klonu OK (Issue #24)[cite: 1, 2, 4, 5, 7, 8, 9, 10, 11, 13] |
+
+```
