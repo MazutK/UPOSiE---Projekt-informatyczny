@@ -290,14 +290,14 @@ _Patryk Uchman._
 
 | Etap | Link do dowodu / stan w repozytorium lub opis braku |
 |---|---|
-| Lab 1 | Karta projektu przekazana prowadzącemu prywatnie, bez kopii w repozytorium (usunięta w PR #23; nie ma jej w tagach `v1.0.0` i `v1.0.1`). Końcowy zakres odpowiada problemowi z [`problem.md`](./problem.md); zmiany zakresu i organizacji: [`PROJEKT.md`](./PROJEKT.md). |
+| Lab 1 | Karta projektu przekazana prowadzącemu prywatnie, bez kopii w repozytorium (usunięta w PR #23; nie ma jej w tagach `v1.0.0`-`v1.0.2`). Końcowy zakres odpowiada problemowi z [`problem.md`](./problem.md); zmiany zakresu i organizacji: [`PROJEKT.md`](./PROJEKT.md). |
 | Lab 2 | Pochodzenie i prawo użycia danych: [`data.md`](./data.md) (ocena źródeł Open-Meteo i PSE, licencja i prywatność), wymagania R1-R6 w [`problem.md`](./problem.md). Brak: warunki licencji PSE niepotwierdzone w dokumencie PSE (opisane w [`report.md` §8.3](./report.md#83-źródła-danych)). |
 | Lab 3 | `docs/data.md`, `docs/data-dictionary.md`, `docs/processing.md`, `scripts/prepare_data.py`, `scripts/check_data.py`. |
 | Lab 4 | `docs/experiment.md`, `scripts/compare_methods.py`, `scripts/check_lab4.py`, `results/lab4/comparison.csv`, `results/lab4/sensitivity/comparison.csv`. |
 | Lab 5 | `docs/architecture.md`, `docs/decisions/001-storage.md`, `docs/diagrams/`. |
 | Lab 6 | `docs/implementation.md`, integracja silnika/CLI/API/GUI, walidacje i obsługa błędów (`Z-01`–`Z-10`, `P-01`–`P-02`). |
 | Lab 7 | `docs/tests.md` (§1–§7), `tests/test_logic.py`, `tests/test_integration.py`, `scripts/measure_lab7.py`, `scripts/compare_lab7.py`, `results/lab7/`. |
-| Lab 8 | [`report.md`](./report.md), [`user-guide.md`](./user-guide.md), [`presentation.md`](./presentation.md), [`demo-check.md`](./demo-check.md), `presentation/slides.pdf` i `slides.pptx`; tag `v1.0.0` na `9de537d` (PR #22, odbiór w Issue #24); tag `v1.0.1` na `9c05540` (PR #29, odbiór w [Release `v1.0.1`](https://github.com/MazutK/UPOSiE---Projekt-informatyczny/releases/tag/v1.0.1)). |
+| Lab 8 | [`report.md`](./report.md), [`user-guide.md`](./user-guide.md), [`presentation.md`](./presentation.md), [`demo-check.md`](./demo-check.md), `presentation/slides.pdf` i `slides.pptx`; tag `v1.0.0` na `9de537d` (PR #22, odbiór w Issue #24); tag `v1.0.1` na `9c05540` (PR #29, odbiór w [Release `v1.0.1`](https://github.com/MazutK/UPOSiE---Projekt-informatyczny/releases/tag/v1.0.1)); prezentowany tag `v1.0.2` (poprawki dokumentacji i slajdów, odbiór w Release `v1.0.2`). |
 
 ### 8.4. Dziennik zmian po wydaniu `v1.0.0`
 
@@ -308,3 +308,4 @@ _Patryk Uchman._
 | 2026-11-30 | `42b40d5` (PR #27) | `scripts/check_demo.py`, `docs/demo-check.md` | Skrypt sprawdzający demo; kod aplikacji bez zmian |
 | 2026-11-30 | `ae82647` (PR #28) | Slajdy `.pptx` i `.pdf`, `docs/presentation.md` | Wersja `v1.0.1` w materiałach prezentacji |
 | 2026-12-01 | `9c05540` (`v1.0.1`, PR #29) | README: prezentowana wersja `v1.0.1` | Tag `v1.0.1`; odbiór ze świeżego klonu: `128 passed`, CLI poprawny i błędny, linki OK ([Release `v1.0.1`](https://github.com/MazutK/UPOSiE---Projekt-informatyczny/releases/tag/v1.0.1)) |
+| 2026-12-01 | `v1.0.2` | Raport (§8.1, §8.5), `tests.md` (§8), scenariusz demo (próba, plan B, kroki 3, 5, 6), slajdy (wersja, wkład, styl stopek i numerów stron), README | Tylko dokumentacja i slajdy; kod aplikacji bez zmian; odbiór w opisie Release `v1.0.2` |

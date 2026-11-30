@@ -40,7 +40,7 @@ Aplikacja: [http://localhost:8080](http://localhost:8080) (lub `http://localhost
 ### 3. Zespół projektowy
 
 - **Karol Brzozowski** — przygotowanie danych i porównanie metod (Lab 3–4), kontrakt API, NaN → 422 (Z-03, Z-04), testy logiki, raport końcowy
-- **Kacper Mazur** — kontrola 24 godzin w danych (Z-01), brak starego planu po błędzie (Z-02), CI, README, wydanie `v1.0.0`
+- **Kacper Mazur** — kontrola 24 godzin w danych (Z-01), brak starego planu po błędzie (Z-02), CI, README, wydania `v1.0.0`-`v1.0.2`
 - **Sebastian Król** — niezależna kontrola obliczeń, integracja MVP, eksport planu (Z-10), pomiar czasu
 - **Sebastian Rączka** — monorepo i GUI, wyniki Lab 4, diagramy (P-02), wymuszenia (Z-05), slajdy i scenariusz
 - **Oskar Wysocki** — słownik danych, ADR zapisu danych, doba live (Z-08, Z-09, P-01), test integracyjny, instrukcja użytkownika

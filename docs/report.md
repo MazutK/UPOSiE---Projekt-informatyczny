@@ -4,7 +4,7 @@ _Lab 8. Redakcja raportu: Karol Brzozowski. Przegląd: Oskar Wysocki (uwagi w PR
 
 | Element | Wartość |
 |---|---|
-| Prezentowana wersja | `v1.0.1` = `9c05540` - poprawka dokumentacji po `v1.0.0` (`9de537d`); wynik odtworzenia w [Release `v1.0.1`](https://github.com/MazutK/UPOSiE---Projekt-informatyczny/releases/tag/v1.0.1) |
+| Prezentowana wersja | `v1.0.2` - poprawki dokumentacji i slajdów po `v1.0.1` (`9c05540`); kod aplikacji bez zmian od `v1.0.0` (`9de537d`); commit taga i wynik odtworzenia w opisie GitHub Release `v1.0.2` |
 | Stan, na którym sprawdzono liczby z raportu | `v1.0.0` @ `9de537d`, 2026-11-30 (pierwsze sprawdzenie: `main` @ `791545e`, 2026-11-24 — te same wyniki) |
 | Próbka danych | `data/processed/doba-live.csv`, doba 2026-10-13, Warszawa, 24 h, MD5 `729ecf79df5d39a3ef5e9c64d8be77fe` |
 | Model budynku | `packages/core/src/heating_optimizer/data/parametry.json` (jeden budynek referencyjny, grzałka 1,5 kW, opóźnienie 2 h) |
@@ -233,15 +233,16 @@ python scripts/compare_methods.py data/test/doba-live-cena-stala.csv <nowy katal
 
 ## 6. Użycie i odtworzenie
 
-**Prezentowana wersja:** tag `v1.0.1` (poprawki dokumentacji po `v1.0.0` = `9de537d`; kod aplikacji bez zmian).
-Taga nie przesuwamy — kolejna poprawka to nowy tag. Odtworzenie ze świeżego klonu (Kacper Mazur, 2026-12-01:
-`128 passed`, przypadek poprawny i błędny jak niżej, linki w dokumentacji OK) zapisano w
-[Release `v1.0.1`](https://github.com/MazutK/UPOSiE---Projekt-informatyczny/releases/tag/v1.0.1).
+**Prezentowana wersja:** tag `v1.0.2` (poprawki dokumentacji i slajdów po `v1.0.1` = `9c05540`; kod aplikacji bez zmian
+od `v1.0.0` = `9de537d`). Taga nie przesuwamy — kolejna poprawka to nowy tag. Odtworzenie `v1.0.1` ze świeżego klonu
+(Kacper Mazur, 2026-12-01: `128 passed`, przypadek poprawny i błędny jak niżej, linki w dokumentacji OK) zapisano w
+[Release `v1.0.1`](https://github.com/MazutK/UPOSiE---Projekt-informatyczny/releases/tag/v1.0.1); wynik odtworzenia `v1.0.2`
+jest w opisie Release `v1.0.2`.
 
 Odtworzenie dokładnie prezentowanej wersji:
 
 ```bash
-git clone --branch v1.0.1 --single-branch https://github.com/MazutK/UPOSiE---Projekt-informatyczny.git projekt-odbior
+git clone --branch v1.0.2 --single-branch https://github.com/MazutK/UPOSiE---Projekt-informatyczny.git projekt-odbior
 cd projekt-odbior
 git rev-parse HEAD
 ```
@@ -257,7 +258,7 @@ Dalej wyłącznie według [`README.md`](../README.md#instalacja) (instalacja, `p
 
 Scenariusz demo i wariant awaryjny: [`presentation.md`](./presentation.md); slajdy: [`../presentation/slides.pdf`](../presentation/slides.pdf).
 
-Dowód: [`README.md`](../README.md), [`user-guide.md`](./user-guide.md), tag `v1.0.1`.
+Dowód: [`README.md`](../README.md), [`user-guide.md`](./user-guide.md), tag `v1.0.2`.
 
 ## 7. Ograniczenia i kierunki rozwoju
 
@@ -294,7 +295,7 @@ Wkład opisany rezultatami. Commity i PR na `main`; numery PR według GitHuba.
 | Osoba | Rezultaty | Dowód (PR / commit / plik) |
 |---|---|---|
 | **Karol Brzozowski** | skrypt przygotowania doby z PSE i Open-Meteo (Lab 3); skrypt porównania termostat vs DP (Lab 4); szkielet architektury i kontrakt `POST /api/optimize` (Lab 5); w GUI: domyślna data i pogoda z Open-Meteo przy awarii PSE, siatka wymuszeń 24 h; **Z-03** NaN → 422, **Z-04** zakresy `model_params` (Lab 6); plan TC-01…TC-07 i testy logiki (Lab 7); ten raport (Lab 8) | `c254263`, `a5560b6` (`scripts/prepare_data.py`); `5c40df6` (`scripts/compare_methods.py`); `dffc053`, `2853758` (`architecture.md` §3); `4c1351c`, `ff2a2a4`; PR #2 (`1332a69`, `01d4f35`); PR #7 (`f95f2c8`, `tests/test_logic.py`); PR #22, #26 (`docs/report.md`) |
-| **Kacper Mazur** | surowa próbka PSE i kolekcja żądań `api/` (Lab 3); źródła i uzasadnienie metody (Lab 4); granice systemu i UC-01 (Lab 5); **Z-01** kontrola 24 godzin w CSV, **Z-02** GUI bez starego planu po błędzie, ochrona `--out` w CLI (Lab 6); CI i `user-guide.md`, przegląd kodu PR #14 (Lab 7); README, opis GUI w `user-guide.md`, tagi `v1.0.0` i `v1.0.1` z odbiorem (Lab 8) | `5119150`; `1993061`; `a92cec9`; PR #3 (`edac7ee`, `e36b51d`, `816a335`, `56ff9c7`); PR #15 (`9f4bdf2`, `.github/workflows/check.yml`); PR #21 (`281a20d`), PR #29 (`05ab63a`); Issue #24, Release `v1.0.1` |
+| **Kacper Mazur** | surowa próbka PSE i kolekcja żądań `api/` (Lab 3); źródła i uzasadnienie metody (Lab 4); granice systemu i UC-01 (Lab 5); **Z-01** kontrola 24 godzin w CSV, **Z-02** GUI bez starego planu po błędzie, ochrona `--out` w CLI (Lab 6); CI i `user-guide.md`, przegląd kodu PR #14 (Lab 7); README, opis GUI w `user-guide.md`, tagi `v1.0.0`-`v1.0.2` z odbiorem, poprawki raportu, scenariusza i slajdów przed obroną (Lab 8) | `5119150`; `1993061`; `a92cec9`; PR #3 (`edac7ee`, `e36b51d`, `816a335`, `56ff9c7`); PR #15 (`9f4bdf2`, `.github/workflows/check.yml`); PR #21 (`281a20d`), PR #29 (`05ab63a`); Issue #24, Release `v1.0.1` |
 | **Sebastian Król** | opis przetwarzania (Lab 3); niezależna kontrola obliczeń `check_lab4.py` (Lab 4); przegląd architektury (Lab 5); integracja MVP, **Z-10**, `implementation.md` (Lab 6); pomiar czasu UC-01 i sprawdzenie dokumentacji ze świeżego klonu (Lab 7); obserwator próby prezentacji (Lab 8) | `853db90`; `3820dd5`; `ee1670b`; PR #6 (`42d65c7`, `01cfc0f`); `fdf988b`, PR #19 (`8947c51`, `results/lab7/`); `presentation.md` §5 |
 | **Sebastian Rączka** | początkowy monorepo (silnik, API, GUI, Docker), surowa próbka Open-Meteo, podział obowiązków w `PROJEKT.md`; rozszerzenia GUI: dane publiczne, porównanie metod, wrażliwość, wymuszenia, eksport; wyniki porównania i próba wrażliwości (Lab 4); diagram sekwencji i przepływ danych (Lab 5); **Z-05**, **P-02**, ocena usprawnienia `sensitivity.py` (Lab 6); ocena jakości po integracji, statusy wymagań, znane błędy (Lab 7); slajdy i scenariusz demo (Lab 8) | `6344c1c`, `b879817`; `bbc41a4` (`results/lab4/`); `b47f4e6`; PR #5 (`dd8ad5a`, `b93dffd`, `487344f`); PR #17 (`5007ca0`, `results/lab7/quality.csv`); PR #20 (`91363ef`), PR #28 (`de19eef`, `presentation/`); jako `ai3izu`: `af0168d`, `c9e48b7`, `1ba34ca` |
 | **Oskar Wysocki** | słownik danych (Lab 3); próbka doby i warunki porównania (Lab 4); ADR-001 i lista elementów istniejących/planowanych (Lab 5); **Z-08**, **Z-09**, **P-01** — doba live z metadanymi, zapis atomowy poza repo (Lab 6); test integracyjny UC-01 i poprawka NaN w CLI, Issue #13 (Lab 7); instrukcja użytkownika i sprawdzenie demo (Lab 8) | `63841fe`; `36bf9e7`; `200d8b4` (`decisions/001-storage.md`); PR #1 (`fbc5b4f`, `4c396aa`); PR #14, #16 (`c02b614`, `7b1a752`, `aef2ac7`); PR #23, #27 (`c268500`, `757481f`, `docs/demo-check.md`) |
