@@ -356,12 +356,12 @@ _Sekcja robocza — usunąć, gdy wszystkie punkty są zamknięte._
 - [x] `docs/DEMO.md`: wynik z warunkami i linkiem do `results/lab4/comparison.csv`, lista zespołu zgodna z §8.1 (Oskar, PR #23).
 - [x] Scalić PR #21 (README, opis GUI w `user-guide.md`, Issue #18) (Kacper).
 - [x] Nagłówek raportu: wersja i stan sprawdzenia (Karol).
-- [ ] `docs/presentation.md` (Seba Rączka): wersja = commit taga (jest `95b358d`); krok 1 — na `doba_szczyt_wieczorny`
+- [x] `docs/presentation.md` (Seba Rączka): wersja = commit taga (jest `95b358d`); krok 1 — na `doba_szczyt_wieczorny`
   wynik to DP 8,63 zł / termostat 22,55 zł / 61,7 % (wpisano liczby z `doba-live.csv`); pytanie 3 — plik
   `doba_plaska_cena.csv` nie istnieje, przy stałej cenie oszczędność to 40 % (§5.6); czasy 0,005 s / 1,65 s →
   0,0033–0,0046 s / 1,24–1,44 s (`results/lab7/`); plan B i pytanie 6 — w Dockerze nie ma próbki offline (B7);
   pytanie 2 — ceny 0,50–1,42 zł/kWh.
-- [ ] `presentation/slides.*` (Seba Rączka): γ = 0,000506 (jest 0,0002); godziny grzania DP przy `T_min` 21,5 — 0–3 i 10–13;
+- [x] `presentation/slides.*` (Seba Rączka): γ = 0,000506 (jest 0,0002); godziny grzania DP przy `T_min` 21,5 — 0–3 i 10–13;
   slajd 5 — 0,0046 s; slajdy 1 i 7 — wkład wszystkich osób zgodnie z §8.1; czasy jak wyżej; ponowny eksport PDF.
-- [ ] `docs/tests.md`: scalić uzupełnienie z gałęzi `feature/lab8-patryk` (Patryk).
+- [x] `docs/tests.md`: scalić uzupełnienie z gałęzi `feature/lab8-patryk` (Patryk, PR #25).
 - [ ] Tag `v1.0.1`, odtworzenie ze świeżego klonu, wynik w Release lub Issue (Kacper).
