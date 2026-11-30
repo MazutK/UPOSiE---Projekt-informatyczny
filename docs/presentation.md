@@ -1,7 +1,7 @@
 # Scenariusz prezentacji i demonstracji systemu (Lab 8)
 
 **Projekt:** Optymalizator ogrzewania elektrycznego przy zmiennych cenach energii  
-**Wersja:** `v1.0.1` (baza kodu: tag `v1.0.0` @ `9de537d`; wydanie `v1.0.1` po weryfikacji i poprawkach dokumentacji oraz slajdów)  
+**Wersja:** `v1.0.2` (kod aplikacji jak w `v1.0.0` @ `9de537d`; `v1.0.1` @ `9c05540` i `v1.0.2` to poprawki dokumentacji i slajdów; commit taga i wynik odtworzenia w opisie GitHub Release `v1.0.2`)  
 **Autor scenariusza:** Sebastian Rączka  
 **Obserwator próby / pomiar czasu:** Sebastian Król  
 **Czas wystąpienia:** limit 7 minut (wynik próby generalnej: **6 min 20 s**)  
@@ -26,7 +26,7 @@
 
 | Czas | Slajdy / Ekran | Kto mówi | Treść wystąpienia |
 |---|---|---|---|
-| **0:00 – 1:30** | Slajdy 1–3 | Karol, Kacper, Seba R. | **Wprowadzenie i dane:** problem decyzyjny termostatów przy cenach dynamicznych, zespół projektowy, wersja `v1.0.1`, publiczne źródła danych (ceny RCE z PSE + pogoda z Open-Meteo, 24 h, MD5 `729ecf79…`, ceny 0,50–1,42 zł/kWh). |
+| **0:00 – 1:30** | Slajdy 1–3 | Karol, Kacper, Seba R. | **Wprowadzenie i dane:** problem decyzyjny termostatów przy cenach dynamicznych, zespół projektowy, wersja `v1.0.2`, publiczne źródła danych (ceny RCE z PSE + pogoda z Open-Meteo, 24 h, MD5 `729ecf79…`, ceny 0,50–1,42 zł/kWh). |
 | **1:30 – 3:00** | Slajdy 4–6 | Seba Rączka, Karol | **Metoda i architektura:** wariant bazowy (termostat z histerezą) vs Programowanie Dynamiczne (DP, 24 etapy, minimalizacja dyskomfortu i kosztu), wyniki doby bazowej (5,35 zł vs 11,15 zł, −52%), architektura trójwarstwowa i decyzja ADR-001 (pliki CSV/JSON z MD5 zamiast bazy danych). |
 | **3:00 – 3:45** | Slajdy 7–9 | Oskar, Patryk | **Plan demo i jakość:** zapowiedź kroków demonstracji (slajd 7), odporność na błędne dane i brak fałszywych planów za 0 zł (slajd 8), weryfikacja jakości (slajd 9: 128 testów passed, w tym w GitHub Actions CI, 40/40 miar zgodnych z Lab 4, czas obliczeń 0,0033–0,0046 s $\le 1$ s), płynne przełączenie ekranu na Live Demo w przeglądarce. |
 | **3:45 – 5:45** | Przeglądarka (GUI) | Seba Rączka, Patryk, Kacper | **Demonstracja na żywo (Kroki 1–5):** scenariusz wzorcowy ze szczytem cenowym (`doba_szczyt_wieczorny`, DP 8,63 zł vs termostat 22,55 zł, −61,7%), interaktywne wymuszenie (18:00 = ON), eksport planu do CSV, pobranie doby z sieci oraz analiza wrażliwości dla 4 metod. |
@@ -55,7 +55,7 @@
 
 ### Krok 3: Eksport planu do pliku CSV
 * **Działanie:** Klikamy przycisk **„Pobierz plan godzinowy (CSV)”**.
-* **Oczekiwany wynik:** Przeglądarka generuje i pobiera plik CSV z nazwą zawierającą scenariusz i pasmo (`plan_doba_szczyt_wieczorny_21.0-22.5.csv`).
+* **Oczekiwany wynik:** Przeglądarka pobiera plik CSV z nazwą zawierającą scenariusz, pasmo, temperaturę startową i datę eksportu (Z-10), np. `plan_grzania_doba_szczyt_wieczorny_tmin21.0_tmax22.5_tstart21.8_RRRR-MM-DD.csv`.
 * **Komentarz:** Plik zawiera 24 wiersze z kompletem danych godzinowych: cenę, temperaturę zewnętrzną, nasłonecznienie oraz stany i temperatury obu wariantów.
 
 ### Krok 4: Pobranie danych publicznych live (`doba_live`)
@@ -69,7 +69,8 @@
 * **Działanie:** Przewijamy stronę w dół do sekcji tabeli metod i analizy wrażliwości.
 * **Komentarz:**
   * Tabela 4 metod pokazuje porównanie DP nie tylko z termostatem, ale też z heurystyką zachłanną (dogrzewanie poniżej mediany ceny) oraz stałym progiem.
-  * Zmieniamy suwak parametru $T_{min}$ na $21{,}5$ °C: koszt DP rośnie do 7,28 zł (o 1,93 zł), ale oszczędność względem termostatu nadal wynosi 36,1% (4,11 zł), bez wychłodzeń (0 h poniżej $T_{min}$).
+  * W panelu analizy wrażliwości wybieramy z listy parametr $T_{min}$; tabela pokazuje 5 wartości (20,0–22,0 °C) i dla każdej koszt obu metod, oszczędność oraz godziny poniżej $T_{min}$.
+  * Liczby zależą od aktywnej doby. Dla doby 2026-10-13 (`results/lab4/sensitivity/comparison.csv`) przy $T_{min}=21{,}5$ °C koszt DP rośnie do 7,28 zł (o 1,93 zł), a oszczędność wynosi 36,1% (4,11 zł), bez wychłodzeń. Dla `doba_szczyt_wieczorny` oszczędność przy 21,5 °C spada do 2,8% (`results/lab8/demo-check.csv`, K6a) — dobry przykład, że wynik zależy od pasma i doby.
   * Klikamy „Eksportuj tabelę do CSV”, pokazując możliwość pobrania pełnej siatki wrażliwości.
 
 ### Krok 6: Przypadek błędny — odporność na awarie i walidacja CLI
@@ -82,10 +83,8 @@
   python -m heating_optimizer --t-min nan
   ```
 * **Oczekiwany wynik w terminalu:**
-  * Kod wyjścia `1`.
-  * Komunikat błędu na `stderr`: `Błąd: doba-invalid.csv: niepełna doba — brakujące godziny [2, 3, …, 23]`.
-  * Plik `wyniki/blad.csv` **nie zostaje utworzony** (brak fałszywych planów za 0 zł).
-  * Dla NaN: `Błąd: temperatura musi być skończoną liczbą, otrzymano 'nan'`.
+  * Niepełna doba: kod wyjścia `1`, komunikat `Błąd: doba-invalid.csv: niepełna doba — brakujące godziny [2, 3, …, 23]`; plik `wyniki/blad.csv` **nie zostaje utworzony** (brak fałszywych planów za 0 zł).
+  * NaN: kod wyjścia `2` (błędna opcja wiersza poleceń), komunikat `error: argument --t-min: temperatura musi być skończoną liczbą, otrzymano 'nan'`; obliczenia nie startują.
 
 ---
 
@@ -99,15 +98,18 @@ Na wypadek nieprzewidzianych problemów technicznych podczas obrony przygotowano
 2. **Problem z kontenerem Docker / portem 8080:**
    - Dostępne jest bezpośrednie uruchomienie deweloperskie: `npm run api` (FastAPI na porcie 8000) oraz `npm run dev` (Vite) na porcie 5173.
    - W ostateczności demonstrację można w 100% przeprowadzić w terminalu za pomocą CLI (`python -m heating_optimizer --data data/processed/doba-live.csv`), które generuje pełną tabelę tekstową i podsumowanie kosztów.
-3. **Pliki zapasowe i slajdy:**
-   - Kompletny raport z zrzutami ekranu i tabelami znajduje się w `docs/user-guide.md` oraz `docs/report.md`.
-   - W razie pytań szczegółowych do dyspozycji jest 11 slajdów zapasowych w `presentation/slides.pdf` (slajdy 13–23).
+3. **Zapisany wynik tej samej wersji (gdy nie działa ani GUI, ani CLI):**
+   - Pokazujemy **zapisany wynik wcześniejszego sprawdzenia**, a nie działającą aplikację, i mówimy to wprost: [`docs/demo-check.md`](./demo-check.md) z tabelą wszystkich kroków demo i plikiem [`results/lab8/demo-check.csv`](../results/lab8/demo-check.csv) (`scripts/check_demo.py`, commit `375b008`, ten sam kod aplikacji co w `v1.0.0`–`v1.0.2`; 2026-11-30).
+   - Wynik porównania dla doby bazowej: [`results/lab4/comparison.csv`](../results/lab4/comparison.csv) (5,35 zł vs 11,15 zł, 52,1%).
+   - Podajemy przyczynę przejścia do tego wariantu i wersję, której dotyczy zapisany wynik.
+4. **Slajdy zapasowe:** w razie pytań szczegółowych do dyspozycji jest 11 slajdów zapasowych w `presentation/slides.pdf` (slajdy 13–23).
 
 ---
 
 ## 5. Wyniki próby generalnej (notatki obserwatora: Sebastian Król)
 
 * **Termin próby:** 2026-11-24, godz. 11:30.
+* **Sprawdzana wersja:** kod `main` @ `95b358d` (stan po Lab 7; kod aplikacji taki sam jak w `v1.0.0`–`v1.0.2`), robocza wersja slajdów przed PR #20.
 * **Środowisko testowe:** System Windows 11, przeglądarka Brave, Docker Desktop z obrazem bazowym.
 * **Zmierzone czasy poszczególnych modułów:**
   - Slajdy wstępne (1–3: tytuł, problem, dane): **1 min 20 s**
@@ -130,6 +132,15 @@ Na wypadek nieprzewidzianych problemów technicznych podczas obrony przygotowano
      - dla rzeczywistej doby bazowej (`results/lab4/comparison.csv`): dokładnie **52,1% (5,81 zł oszczędności)**;
      - dla próby wrażliwości ($T_{min}=21{,}5$ °C): **36,1% (4,11 zł)**;
      - dla próby ze stałą ceną energii (`results/lab8/cena-stala/comparison.csv`): **40,0% (4,79 zł)**.
+
+### Pytanie wymagające lepszego dowodu
+* **Stwierdzenie bez dowodu zanotowane na próbie:** „30–50% oszczędności” — bez pliku z wynikiem i bez warunków (doba, pasmo, model).
+* **Pytanie dodane przy przeglądzie raportu (PR #26):** czy oszczędność to zasługa wyboru tanich godzin, czyli ile zostaje bez zmienności cen.
+* **Poprawka:** liczby z plików wyników z warunkami (punkt 3 wyżej) oraz nowe sprawdzenie przy stałej cenie: [`report.md` §5.6](./report.md#56-skąd-bierze-się-oszczędność), [`results/lab8/cena-stala/comparison.csv`](../results/lab8/cena-stala/comparison.csv) — przy stałej cenie zostaje 40 z 52%, więc większość przewagi to mniejsze zużycie energii, nie wybór godzin.
+
+### Wynik ponownego sprawdzenia
+* **Treść:** liczby na slajdach i w tym scenariuszu porównane z plikami wyników (`results/lab4/`, `results/lab7/`, `results/lab8/`); scenariusz demo przeliczony skryptem `scripts/check_demo.py` (2026-11-30, commit `375b008`): **12 OK, 2 UWAGA, 0 błędów** ([`demo-check.md`](./demo-check.md)). Kroki 3, 5 i 6 tego scenariusza poprawione do faktycznego zachowania aplikacji (nazwa pliku eksportu, wybór parametru wrażliwości, kod wyjścia `2` dla NaN).
+* **Czas:** próba mieściła się w limicie (6 min 20 s / 7 min), a poprawki nie dodały nowych części wystąpienia, tylko zmieniły sformułowania i liczby.
 
 ---
 

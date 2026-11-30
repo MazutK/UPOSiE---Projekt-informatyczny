@@ -4,8 +4,8 @@ Najtańszy plan grzania przy zmiennych cenach energii, porównany z termostatem.
 
 Opis projektu, jak działa silnik i podział pracy zespołu: [`docs/PROJEKT.md`](docs/PROJEKT.md).
 
-**Prezentowana wersja: `v1.0.1`** (tag w repozytorium; odtworzenie: `git clone --branch v1.0.1 …`).
-Poprzednie wydanie `v1.0.0` (`9de537d`) ma ten sam kod aplikacji; `v1.0.1` dodaje dokumentację i slajdy z Lab 8.
+**Prezentowana wersja: `v1.0.2`** (tag w repozytorium; odtworzenie: `git clone --branch v1.0.2 …`; wynik odbioru w GitHub Release `v1.0.2`).
+Wcześniejsze wydania `v1.0.0` (`9de537d`) i `v1.0.1` (`9c05540`) mają ten sam kod aplikacji; kolejne wydania poprawiały tylko dokumentację i slajdy z Lab 8.
 
 ## Dokumentacja
 
