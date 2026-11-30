@@ -4,17 +4,26 @@ _Lab 8. Redakcja raportu: Karol Brzozowski. Przegląd: Oskar Wysocki (uwagi w PR
 
 | Element | Wartość |
 |---|---|
-| Prezentowana wersja | `v1.0.0` — tag zakłada Kacper Mazur na końcu prac; commit taga: _(uzupełnić po `git rev-parse "v1.0.0^{commit}"`)_ |
-| Stan, na którym sprawdzono liczby z raportu | `main` @ `791545e` (Merge PR #20), 2026-11-24 |
+| Prezentowana wersja | `v1.0.1` — poprawka dokumentacji po `v1.0.0` (`9de537d`); commit taga i wynik odtworzenia w opisie wydania (GitHub Release) albo w Issue „Odbiór v1.0.1” |
+| Stan, na którym sprawdzono liczby z raportu | `v1.0.0` @ `9de537d`, 2026-11-30 (pierwsze sprawdzenie: `main` @ `791545e`, 2026-11-24 — te same wyniki) |
 | Próbka danych | `data/processed/doba-live.csv`, doba 2026-10-13, Warszawa, 24 h, MD5 `729ecf79df5d39a3ef5e9c64d8be77fe` |
 | Model budynku | `packages/core/src/heating_optimizer/data/parametry.json` (jeden budynek referencyjny, grzałka 1,5 kW, opóźnienie 2 h) |
 | Repozytorium | <https://github.com/MazutK/UPOSiE---Projekt-informatyczny> |
 
-Sprawdzenie przed oddaniem raportu (2026-11-24, `791545e`, świeży `git clone`, nowe `.venv`,
-Linux, Python 3.10.12): `python -m pytest` → `128 passed, 1 warning`; CLI na `doba-live.csv` →
-5,35 zł / 11,15 zł, „Oszczędność: 5.81 zł (52.1%)”, kod 0; CLI na `data/test/doba-invalid.csv` →
-„niepełna doba — brakujące godziny [2, 3, …, 23]”, kod 1; `scripts/check_lab4.py` dla
-`results/lab4` i `results/lab4/sensitivity` → `Kontrola OK (K1-K7)`; MD5 próbki zgodny.
+Sprawdzenie przed oddaniem raportu (2026-11-30, `git clone --branch v1.0.0`, commit `9de537d`, nowe `.venv`,
+Linux, Python 3.10.12, Node 22.23.5; instalacja tylko według README):
+
+- `python -m pytest` → `128 passed, 1 warning`;
+- CLI na `doba-live.csv` → 5,35 zł / 11,15 zł, „Oszczędność: 5.81 zł (52.1%)”, kod 0; na `data/test/doba-invalid.csv` →
+  „niepełna doba — brakujące godziny [2, 3, …, 23]”, kod 1, brak pliku; ponowny zapis do istniejącego `--out` → kod 1;
+- `scripts/prepare_data.py` uruchomiony od nowa → plik z tym samym MD5 `729ecf79…`; `scripts/check_data.py` → `Kontrola OK`;
+- `scripts/compare_methods.py` do nowego katalogu → `comparison.csv` i `observations.csv` identyczne z `results/lab4/`
+  (poza datą uruchomienia); `scripts/check_lab4.py` → `Kontrola OK (K1-K7)` dla `results/lab4` i `results/lab4/sensitivity`;
+- API (uvicorn): `/api/optimize` → 200, 5,3469 / 11,1525 zł; `t_start: NaN` → 422;
+- `scripts/check_demo.py` → 12 OK, 2 UWAGA (pobranie doby bez dostępu do sieci → próbka offline; pobranie pliku w przeglądarce), 0 błędów;
+- GUI: `npm ci`, `npm run typecheck`, `npm run lint`, `npm run build` → bez błędów.
+
+Nie sprawdzono: Dockera, pobierania doby z PSE i Open-Meteo przez internet, wyglądu GUI w przeglądarce.
 
 ## 1. Problem i użytkownik
 
@@ -63,8 +72,8 @@ i [`tests.md` §7](./tests.md#7-znane-błędy-i-ograniczenia)):
 - Lista scenariuszy w GUI ładowana raz — nowa data doby live widoczna po odświeżeniu strony.
 - Brak sterowania urządzeniem na żywo i brak historii obliczeń z GUI — poza zakresem (ADR-001).
 
-**Otwarte Issues** (stan 2026-11-24): [#18](https://github.com/MazutK/UPOSiE---Projekt-informatyczny/issues/18)
-— braki w README i w opisie GUI w `user-guide.md`; poprawka w PR #21 (Kacper Mazur), jeszcze niescalona.
+**Issues:** [#18](https://github.com/MazutK/UPOSiE---Projekt-informatyczny/issues/18) (braki w README i w opisie GUI
+w `user-guide.md`) — zamknięte przez scalony PR #21 (Kacper Mazur).
 Błędy B2–B7 nie mają osobnych Issues — są opisane w `tests.md` §7.
 
 Dowód: [`implementation.md`](./implementation.md), [`tests.md` §7](./tests.md#7-znane-błędy-i-ograniczenia), Issues w repozytorium.
@@ -192,19 +201,46 @@ Pliki: [`results/lab7/timing-summary.csv`](../results/lab7/timing-summary.csv),
 
 | # | Stwierdzenie | Co je potwierdza | Czego nie można wywnioskować |
 |---|---|---|---|
-| 1 | Na dobie 2026-10-13 plan DP kosztuje **5,35 zł zamiast 11,15 zł** termostatu (−5,81 zł, −52,06 %) przy **0 h** poniżej `T_min` (termostat: 4 h). Parametry: 24 h, `T_min` 21,0, `T_max` 22,5, `T_start` 21,8 °C, dane MD5 `729ecf79…`. | [`results/lab4/comparison.csv`](../results/lab4/comparison.csv); `check_lab4.py` K1–K7; TC-01, TC-02; [`results/lab7/quality.csv`](../results/lab7/quality.csv) (40/40) | rocznej ani miesięcznej oszczędności (jedna doba, jedna lokalizacja); wyniku dla innych budynków (jeden model); wyniku na prawdziwej prognozie — 52 % to raczej górna granica; że cała różnica wynika z cen — termostat przez opóźnienie 2 h jest też słabszy komfortowo |
-| 2 | Wniosek o wyborze DP **nie zmienia się** przy `T_min` 21,5 °C: oszczędność 4,11 zł (36,06 %), DP nadal 0 h poniżej `T_min`, termostat 5 h. Cieplejsze pasmo kosztuje DP +1,93 zł/dobę. | [`results/lab4/sensitivity/comparison.csv`](../results/lab4/sensitivity/comparison.csv); `check_lab4.py`; `quality.csv` | odporności na zmianę innych parametrów (sprawdzono jeden parametr i jedną wartość); zachowania przy płaskiej taryfie lub mrozie na danych rzeczywistych (scenariusze w `packages/core/.../data/` są syntetyczne) |
+| 1 | Na dobie 2026-10-13 plan DP kosztuje **5,35 zł zamiast 11,15 zł** termostatu (−5,81 zł, −52,06 %) przy **0 h** poniżej `T_min` (termostat: 4 h). Parametry: 24 h, `T_min` 21,0, `T_max` 22,5, `T_start` 21,8 °C, dane MD5 `729ecf79…`. | [`results/lab4/comparison.csv`](../results/lab4/comparison.csv); `check_lab4.py` K1–K7; TC-01, TC-02; [`results/lab7/quality.csv`](../results/lab7/quality.csv) (40/40) | rocznej ani miesięcznej oszczędności (jedna doba, jedna lokalizacja); wyniku dla innych budynków (jeden model); wyniku na prawdziwej prognozie — 52 % to raczej górna granica; że różnica wynika głównie z cen — przy stałej cenie DP nadal oszczędza 40 % (§5.6), bo termostat przegrzewa i przez opóźnienie 2 h jest słabszy komfortowo |
+| 2 | Wniosek o wyborze DP **nie zmienia się** przy `T_min` 21,5 °C: oszczędność 4,11 zł (36,06 %), DP nadal 0 h poniżej `T_min`, termostat 5 h. Cieplejsze pasmo kosztuje DP +1,93 zł/dobę. | [`results/lab4/sensitivity/comparison.csv`](../results/lab4/sensitivity/comparison.csv); `check_lab4.py`; `quality.csv` | odporności na zmianę innych parametrów (sprawdzono jeden parametr i jedną wartość); zachowania przy mrozie lub innym przebiegu cen na danych rzeczywistych (scenariusze w `packages/core/.../data/` są syntetyczne; płaska taryfa — §5.6) |
 | 3 | Analiza jednej doby trwa **ok. 0,003–0,005 s** (mediana, 5 powtórzeń), czyli ok. 200–300 razy poniżej kryterium 1 s. | [`results/lab7/timing-summary.csv`](../results/lab7/timing-summary.csv), [`results/lab7/komputer-seba/timing-summary.csv`](../results/lab7/komputer-seba/timing-summary.csv); [`tests.md` §3](./tests.md#3-pomiar-niefunkcjonalny) | czasu odpowiedzi w GUI (pomiar bez HTTP i rysowania); że planowanie kilku dni będzie równie szybkie — dla 240 h czas rośnie do 1,24–1,44 s (szybciej niż liniowo) |
+
+### 5.6. Skąd bierze się oszczędność
+
+Na dobie 2026-10-13 DP zużywa 9,0 kWh, termostat 15,0 kWh (termostat grzeje do 22,87 °C, średnio 21,75 °C; DP średnio 21,53 °C).
+Średni koszt kWh: DP 0,594 zł, termostat 0,744 zł. Oszczędność ma więc dwa źródła: mniejsze zużycie energii
+i grzanie w tańszych godzinach.
+
+Sprawdzenie: ta sama doba z ceną stałą = średnia ceną doby (0,7986 zł/kWh), reszta bez zmian. Plik wejściowy
+[`data/test/doba-live-cena-stala.csv`](../data/test/doba-live-cena-stala.csv) (MD5 `cdbac972…`), wynik
+[`results/lab8/cena-stala/comparison.csv`](../results/lab8/cena-stala/comparison.csv), `check_lab4.py` → `Kontrola OK (K1-K7)`.
+
+| Doba | Termostat | DP | Oszczędność |
+|---|---|---|---|
+| ceny RCE 2026-10-13 | 11,15 zł, 15,0 kWh, 4 h < `T_min` | 5,35 zł, 9,0 kWh, 0 h | 5,81 zł (52,06 %) |
+| cena stała 0,7986 zł/kWh | 11,98 zł, 15,0 kWh, 4 h < `T_min` | 7,19 zł, 9,0 kWh, 0 h | 4,79 zł (40,0 %) |
+
+**Wniosek:** przy stałej cenie zostaje 40 z 52 % oszczędności — większość różnicy wynika z tego, że wariant bazowy
+zużywa więcej energii, a nie z wyboru tanich godzin. Zmiana cen (TC-05, R2) nadal zmienia plan. **Granica wniosku:**
+jedna doba i jeden model budynku; wynik mówi o słabości wariantu bazowego, a nie o oszczędności przy lepszym termostacie.
+
+Odtworzenie (z katalogu repozytorium):
+
+```bash
+python -c "import csv,statistics as s; r=list(csv.DictReader(open('data/processed/doba-live.csv',newline=''))); m=round(s.mean(float(x['price_pln_kwh']) for x in r),4); [x.update(price_pln_kwh=f'{m}') for x in r]; w=csv.DictWriter(open('data/test/doba-live-cena-stala.csv','w',newline=''),fieldnames=list(r[0]),lineterminator='\n'); w.writeheader(); w.writerows(r)"
+python scripts/compare_methods.py data/test/doba-live-cena-stala.csv <nowy katalog>
+```
 
 ## 6. Użycie i odtworzenie
 
-**Prezentowana wersja:** tag `v1.0.0`. Kolejne poprawki — nowy tag (`v1.0.1`), taga nie przesuwamy.
-Wynik odtworzenia ze świeżego klonu zapisuje Kacper Mazur w Issue „Odbiór v1.0.0” albo w opisie GitHub Release.
+**Prezentowana wersja:** tag `v1.0.1` (poprawki dokumentacji po `v1.0.0` = `9de537d`; kod aplikacji bez zmian).
+Taga nie przesuwamy — kolejna poprawka to nowy tag. Wynik odtworzenia ze świeżego klonu zapisuje Kacper Mazur
+w Issue „Odbiór v1.0.1” albo w opisie GitHub Release.
 
 Odtworzenie dokładnie prezentowanej wersji:
 
 ```bash
-git clone --branch v1.0.0 --single-branch https://github.com/MazutK/UPOSiE---Projekt-informatyczny.git projekt-odbior
+git clone --branch v1.0.1 --single-branch https://github.com/MazutK/UPOSiE---Projekt-informatyczny.git projekt-odbior
 cd projekt-odbior
 git rev-parse HEAD
 ```
@@ -220,7 +256,7 @@ Dalej wyłącznie według [`README.md`](../README.md#instalacja) (instalacja, `p
 
 Scenariusz demo i wariant awaryjny: [`presentation.md`](./presentation.md); slajdy: [`../presentation/slides.pdf`](../presentation/slides.pdf).
 
-Dowód: [`README.md`](../README.md), [`user-guide.md`](./user-guide.md), tag `v1.0.0`.
+Dowód: [`README.md`](../README.md), [`user-guide.md`](./user-guide.md), tag `v1.0.1`.
 
 ## 7. Ograniczenia i kierunki rozwoju
 
@@ -230,7 +266,8 @@ Dowód: [`README.md`](../README.md), [`user-guide.md`](./user-guide.md), tag `v1
 - oszczędności w sezonie — oceniono jedną dobę z jednej lokalizacji;
 - działania na prognozach — dane archiwalne oznaczają idealną prognozę cen i pogody;
 - że DP wygrywa z dobrze ustawionym termostatem — wariant bazowy z histerezą spada poniżej `T_min` przez opóźnienie 2 h;
-  uczciwszy wariant bazowy (np. wcześniejszy próg włączenia) może dać mniejszą różnicę;
+  uczciwszy wariant bazowy (np. wcześniejszy próg włączenia) może dać mniejszą różnicę — przy stałej cenie DP nadal
+  oszczędza 40 %, więc większa część przewagi to mniejsze zużycie energii, nie wybór godzin (§5.6);
 - poprawności pobierania danych z PSE i Open-Meteo na żywo (R5 niesprawdzone w Lab 7);
 - działania GUI — sprawdzane tylko ręcznie.
 
@@ -241,7 +278,7 @@ Dowód: [`README.md`](../README.md), [`user-guide.md`](./user-guide.md), tag `v1
 2. **Prognoza zamiast archiwum:** liczyć plan na prognozie pogody z dnia poprzedniego i oceniać na danych rzeczywistych —
    mierzy, ile z 52 % zostaje przy prawdziwej niepewności.
 3. **Mocniejszy wariant bazowy:** dołączyć do raportu porównania reguły z `baselines.py` (zachłanna, stały próg) i termostat
-   z wcześniejszym progiem.
+   z wcześniejszym progiem; raportować osobno oszczędność z mniejszego zużycia i z przesunięcia w tańsze godziny (§5.6).
 4. Zamknąć otwarte błędy B2 (zakresy pasma w CLI jak w `schemas.py`), B4 (`data_date` w odpowiedzi API) i B7 (próbka offline w Dockerze).
 5. Plan wielodniowy dopiero po ograniczeniu liczby stanów w `optimizer.py` (B3) — obecnie poza zakresem.
 
@@ -304,23 +341,27 @@ i `examples/lab6/`, oddzielnie od kodu projektu. **Repozytorium nie ma pliku lic
 | Kto | Narzędzie | Zakres pomocy | Jak sprawdzono wynik |
 |---|---|---|---|
 | zespół, Lab 4 | Claude (Anthropic) | szkic `scripts/compare_methods.py`, `scripts/check_lab4.py` i `experiment.md` | ręczne przeliczenie godzin 0 i 9 oraz sum kosztów; niezależny skrypt kontroli bez importu silnika; test na celowo błędnej kopii wyników ([`experiment.md` §9](./experiment.md#9-odtworzenie-i-użycie-agenta-ai)) |
-| Karol Brzozowski, Lab 8 | Claude (Anthropic) | zebranie treści z dokumentów Lab 1–7 w szkic tego raportu | każda liczba porównana z plikiem wyniku (`comparison.csv`, `quality.csv`, `timing-summary.csv`); ponownie uruchomione `pytest`, CLI (przypadek poprawny i błędny) i `check_lab4.py` na `791545e`; licencja Open-Meteo sprawdzona na stronie źródła; linki sprawdzone w podglądzie GitHuba |
+| Karol Brzozowski, Lab 8 | Claude (Anthropic) | zebranie treści z dokumentów Lab 1–7 w szkic tego raportu | każda liczba porównana z plikiem wyniku (`comparison.csv`, `quality.csv`, `timing-summary.csv`); ponownie uruchomione `pytest`, CLI (przypadek poprawny i błędny), `check_lab4.py`, API i budowanie GUI na `791545e` i na `9de537d` (`v1.0.0`); sprawdzenie przy stałej cenie (§5.6) wykonane skryptem projektu i kontrolą K1–K7; licencja Open-Meteo sprawdzona na stronie źródła; linki sprawdzone w podglądzie GitHuba |
 | _pozostałe osoby_ | _do uzupełnienia w przeglądzie PR: narzędzie, zakres, sposób sprawdzenia_ | | |
 
 Odpowiedź czatu nie była traktowana jako dowód — dowodem są pliki wyników, testy i dokumentacja źródeł.
 
 ---
 
-## Do zamknięcia przed tagiem `v1.0.0`
+## Stan poprawek przed `v1.0.1`
 
 _Sekcja robocza — usunąć, gdy wszystkie punkty są zamknięte._
 
-- [ ] Usunąć `docs/Karta_projektu.docx` i odwołania do niej w `docs/PROJEKT.md` (Oskar).
-- [ ] `docs/DEMO.md`: zdanie o „30–50 %” zastąpić wynikiem z warunkami i linkiem do `results/lab4/comparison.csv`; lista
-  „Zespół projektowy” w `DEMO.md` nie zgadza się z §8.1 (Oskar).
-- [ ] Scalić PR #21 (README, opis GUI w `user-guide.md`, Issue #18) (Kacper).
-- [ ] `docs/presentation.md`: wersja `v1.0.0` jest tam opisana jako commit `95b358d`, a `main` jest już na `791545e` —
-  wpisać commit taga; czasy 0,005 s / 1,65 s nie zgadzają się z `results/lab7/` (0,0033–0,0046 s / 1,24–1,44 s);
-  plan B mówi o próbce offline z `data/raw/` w Dockerze, a obraz jej nie ma (B7) (Seba Rączka).
-- [ ] `docs/tests.md`: uzupełnić wiersz dziennika dla commita taga (Patryk).
-- [ ] Wpisać commit taga w nagłówku tego raportu (Karol, po tagu).
+- [x] Usunąć `docs/Karta_projektu.docx` i odwołania do niej w `docs/PROJEKT.md` (Oskar, PR #23).
+- [x] `docs/DEMO.md`: wynik z warunkami i linkiem do `results/lab4/comparison.csv`, lista zespołu zgodna z §8.1 (Oskar, PR #23).
+- [x] Scalić PR #21 (README, opis GUI w `user-guide.md`, Issue #18) (Kacper).
+- [x] Nagłówek raportu: wersja i stan sprawdzenia (Karol).
+- [ ] `docs/presentation.md` (Seba Rączka): wersja = commit taga (jest `95b358d`); krok 1 — na `doba_szczyt_wieczorny`
+  wynik to DP 8,63 zł / termostat 22,55 zł / 61,7 % (wpisano liczby z `doba-live.csv`); pytanie 3 — plik
+  `doba_plaska_cena.csv` nie istnieje, przy stałej cenie oszczędność to 40 % (§5.6); czasy 0,005 s / 1,65 s →
+  0,0033–0,0046 s / 1,24–1,44 s (`results/lab7/`); plan B i pytanie 6 — w Dockerze nie ma próbki offline (B7);
+  pytanie 2 — ceny 0,50–1,42 zł/kWh.
+- [ ] `presentation/slides.*` (Seba Rączka): γ = 0,000506 (jest 0,0002); godziny grzania DP przy `T_min` 21,5 — 0–3 i 10–13;
+  slajd 5 — 0,0046 s; slajdy 1 i 7 — wkład wszystkich osób zgodnie z §8.1; czasy jak wyżej; ponowny eksport PDF.
+- [ ] `docs/tests.md`: scalić uzupełnienie z gałęzi `feature/lab8-patryk` (Patryk).
+- [ ] Tag `v1.0.1`, odtworzenie ze świeżego klonu, wynik w Release lub Issue (Kacper).
