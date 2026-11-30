@@ -4,11 +4,11 @@ Sprawdzono scenariusz z [`DEMO.md`](./DEMO.md) (6 kroków) oraz przypadek popraw
 
 | Element | Wartość |
 |---|---|
-| Data | 2026-11-28 15:21 |
-| Kod | commit `9f0f4ac` (kod aplikacji jak na `main`; gałąź `feature/lab8-oskar` zmienia tylko dokumentację i dodaje ten skrypt) |
+| Data | 2026-11-30 15:27 |
+| Kod | commit `375b008` (kod aplikacji jak na `main`; gałąź `feature/lab8-oskar` zmienia tylko dokumentację i dodaje ten skrypt) |
 | Środowisko | Windows 11, Python 3.13.3 |
 | Sposób | `python scripts/check_demo.py` — HTTP (FastAPI TestClient, te same endpointy co GUI) oraz CLI z README |
-| Doba live | data 2026-11-27; zapis do katalogu tymczasowego, nie do `data-local/` |
+| Doba live | data 2026-11-23; zapis do katalogu tymczasowego, nie do `data-local/` |
 | Wyniki | [`results/lab8/demo-check.csv`](../results/lab8/demo-check.csv), [`results/lab8/porownanie-metod.csv`](../results/lab8/porownanie-metod.csv) |
 
 ## Wynik
@@ -20,7 +20,8 @@ Sprawdzono scenariusz z [`DEMO.md`](./DEMO.md) (6 kroków) oraz przypadek popraw
 | K1a | 1. szczyt wieczorny | termostat grzeje w 17:00–21:00 | stan 1 w godz. 17–20 | HTTP 200; termostat grzeje w [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20] | **OK** |
 | K1b | 1. szczyt wieczorny | DP nie grzeje w 17:00–21:00 | stan 0 w godz. 17–20 | DP grzeje w [0, 1, 2, 3, 4, 5, 6, 10, 11, 12, 13] | **OK** |
 | K1c | 1. szczyt wieczorny | koszt i komfort | DP tańszy, 0 h poniżej T_min | DP 8.625 zł / 0 h; termostat 22.545 zł / 5 h; oszczędność 61.7% | **OK** |
-| K2a | 2. dane live | Pobierz dobę (2026-11-27) | źródło live_api, komunikat z datą | HTTP 200; źródło offline_sample; Nie udało się pobrać pełnej doby 2026-11-27 (URLError). Użyto próbki offline z 2026-10-13 — wynik NIE dotyczy  | **UWAGA** |
+| K2a | 2. dane live | Pobierz dobę (2026-11-23) | źródło live_api, komunikat z datą | HTTP 200; źródło offline_sample; Nie udało się pobrać pełnej doby 2026-11-23 (URLError). Użyto próbki offline z 2026-10-13 — wynik NIE dotyczy  | **UWAGA** |
+| K2c | 2. dane live | diagnoza: każde źródło osobno, czekanie do 20 s | oba źródła odpowiadają w < 3 s (tyle czeka aplikacja) | PSE: URLError po 0.1 s (<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed cer); Open-Meteo: OK, 24 h, 0.1 s — brak połączenia ze źródłem na tym komputerze | **BŁĄD** |
 | K2b | 2. dane live | plan dla doby live | 24 godziny, koszt w zł | HTTP 200; godzin 24; DP 5.3469 zł | **OK** |
 | K3 | 3. wymuszenia | wymuszone grzanie o 18:00 | DP: stan 1 o 18:00, koszt rośnie, termostat bez zmian | stan o 18:00 = 1; DP 8.625 → 10.950 zł; termostat 22.545 zł | **OK** |
 | K4 | 4. eksport CSV | dane do pliku planu | 24 wiersze z kosztami obu metod; nazwa pliku plan_grzania_… | API zwraca komplet pól, przycisk składa plik plan_grzania_…; samo pobranie w przeglądarce — do obejrzenia na próbie | **UWAGA** |
@@ -32,7 +33,8 @@ Sprawdzono scenariusz z [`DEMO.md`](./DEMO.md) (6 kroków) oraz przypadek popraw
 
 ## Co działa, co nie
 
-- **K2a (UWAGA)** — HTTP 200; źródło offline_sample; Nie udało się pobrać pełnej doby 2026-11-27 (URLError). Użyto próbki offline z 2026-10-13 — wynik NIE dotyczy 
+- **K2a (UWAGA)** — HTTP 200; źródło offline_sample; Nie udało się pobrać pełnej doby 2026-11-23 (URLError). Użyto próbki offline z 2026-10-13 — wynik NIE dotyczy 
+- **K2c (BŁĄD)** — PSE: URLError po 0.1 s (<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed cer); Open-Meteo: OK, 24 h, 0.1 s — brak połączenia ze źródłem na tym komputerze
 - **K4 (UWAGA)** — API zwraca komplet pól, przycisk składa plik plan_grzania_…; samo pobranie w przeglądarce — do obejrzenia na próbie
 
 ## Czego to sprawdzenie nie obejmuje
