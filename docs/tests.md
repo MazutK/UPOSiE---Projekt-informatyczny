@@ -264,8 +264,8 @@ _Patryk Uchman._
 
 ### 8.1. Wyniki testów, commit i statusy wymagań
 
-* **Polecenie testowe i wynik:** `python -m pytest` — `128 passed, 1 warning` (zgodnie z sekcjami 2.2, 4.3 i 5.2 pliku `docs/tests.md`, na bazie `tests_2.md`).
-* **Commit odniesienia:** `9de537d` (tag `v1.0.0` po scaleniu PR #22; odbiór ze świeżego klonu potwierdzony w Issue #24); wcześniejsze przebiegi `pytest` z Lab 7 raportowane na commitach `12c1a95`, `c02b614`, `7b1a752`, `2eca744` oraz weryfikacja raportu na `791545e`.
+* **Polecenie testowe i wynik:** `python -m pytest` — `128 passed, 1 warning` (zgodnie z sekcjami 2.2, 4.3 i 5.2 pliku `docs/tests.md`).
+* **Commit odniesienia:** `9de537d` (tag `v1.0.0` po scaleniu PR #22; odbiór ze świeżego klonu potwierdzony w Issue #24); wcześniejsze przebiegi `pytest` z Lab 7 raportowane na commitach `12c1a95`, `c02b614`, `7b1a752`, `2eca744` oraz weryfikacja raportu na `791545e`. Wydanie `v1.0.1` = `9c05540`: po `v1.0.0` zmieniły się tylko dokumentacja, slajdy, wyniki Lab 8 i `scripts/check_demo.py` (kod aplikacji bez zmian); w świeżym klonie `v1.0.1` ponownie `128 passed, 1 warning` ([Release `v1.0.1`](https://github.com/MazutK/UPOSiE---Projekt-informatyczny/releases/tag/v1.0.1)).
 * **Miara całego przepływu:** pełna analiza UC-01 (wczytanie/walidacja doby, DP, termostat; bez HTTP i GUI, 24 h, `doba-live.csv` MD5 `729ecf79…`, `T_min` 21,0 °C, `T_max` 22,5 °C, `T_start` 21,8 °C, `parametry.json`): mediana `0,0033 s` (VM Linux, commit `5775572`) oraz `0,0046 s` (Windows, commit `b639c98`) przy kryterium ≤ 1 s (sekcja 3); czas żądania `POST /api/optimize` nie był mierzony osobno.
 * **Otwarte błędy:** B2–B7 opisane w sekcji 7 (`docs/tests.md`), m.in. zakresy pasma w CLI (B2), brak `data_date` w odpowiedzi `/api/optimize` / nazwa eksportu (B4), nieaktualny `docs/diagrams/granice.png` (B5), brak wymuszeń w wariancie termostatu (B6) oraz brak `data/raw/` w obrazie Dockera przy braku sieci (B7).
 
@@ -290,19 +290,21 @@ _Patryk Uchman._
 
 | Etap | Link do dowodu / stan w repozytorium lub opis braku |
 |---|---|
-| Lab 1 | Dokumentacja i historia commitów w repozytorium (`docs/`, `git log` na `main`). |
-| Lab 2 | Dokumentacja i historia commitów w repozytorium (`docs/`, `git log` na `main`). |
+| Lab 1 | Karta projektu przekazana prowadzącemu prywatnie, bez kopii w repozytorium (usunięta w PR #23; nie ma jej w tagach `v1.0.0` i `v1.0.1`). Końcowy zakres odpowiada problemowi z [`problem.md`](./problem.md); zmiany zakresu i organizacji: [`PROJEKT.md`](./PROJEKT.md). |
+| Lab 2 | Pochodzenie i prawo użycia danych: [`data.md`](./data.md) (ocena źródeł Open-Meteo i PSE, licencja i prywatność), wymagania R1-R6 w [`problem.md`](./problem.md). Brak: warunki licencji PSE niepotwierdzone w dokumencie PSE (opisane w [`report.md` §8.3](./report.md#83-źródła-danych)). |
 | Lab 3 | `docs/data.md`, `docs/data-dictionary.md`, `docs/processing.md`, `scripts/prepare_data.py`, `scripts/check_data.py`. |
 | Lab 4 | `docs/experiment.md`, `scripts/compare_methods.py`, `scripts/check_lab4.py`, `results/lab4/comparison.csv`, `results/lab4/sensitivity/comparison.csv`. |
 | Lab 5 | `docs/architecture.md`, `docs/decisions/001-storage.md`, `docs/diagrams/`. |
 | Lab 6 | `docs/implementation.md`, integracja silnika/CLI/API/GUI, walidacje i obsługa błędów (`Z-01`–`Z-10`, `P-01`–`P-02`). |
 | Lab 7 | `docs/tests.md` (§1–§7), `tests/test_logic.py`, `tests/test_integration.py`, `scripts/measure_lab7.py`, `scripts/compare_lab7.py`, `results/lab7/`. |
-| Lab 8 | `docs/report.md`, `docs/user-guide.md`, `docs/presentation.md`, `presentation/slides.pdf`, tag `v1.0.0` na `9de537d` (PR #22), odbiór w Issue #24. |
+| Lab 8 | [`report.md`](./report.md), [`user-guide.md`](./user-guide.md), [`presentation.md`](./presentation.md), [`demo-check.md`](./demo-check.md), `presentation/slides.pdf` i `slides.pptx`; tag `v1.0.0` na `9de537d` (PR #22, odbiór w Issue #24); tag `v1.0.1` na `9c05540` (PR #29, odbiór w [Release `v1.0.1`](https://github.com/MazutK/UPOSiE---Projekt-informatyczny/releases/tag/v1.0.1)). |
 
 ### 8.4. Dziennik zmian po wydaniu `v1.0.0`
 
 | Data | Commit / tag | Zakres | Uwagi / dowód |
 |---|---|---|---|
-| 2026-11-29 | `9de537d` (`v1.0.0`, PR #22) | Wpis dziennika po wydaniu `v1.0.0` | Tag `v1.0.0` założony na `9de537d` po scaleniu PR #22; odbiór ze świeżego klonu OK (Issue #24)[cite: 1, 2, 4, 5, 7, 8, 9, 10, 11, 13] |
-
-```
+| 2026-11-28 | `9de537d` (`v1.0.0`, PR #22) | Wydanie `v1.0.0` | Tag `v1.0.0` założony na `9de537d` po scaleniu PR #22; odbiór ze świeżego klonu OK (Issue #24) |
+| 2026-11-30 | `75d3b9b`, `375b008` (PR #26, #25) | Raport: wersja `v1.0.1`, oszczędność przy stałej cenie; uzupełnienie `tests.md` | Tylko dokumentacja i wyniki `results/lab8/cena-stala/` |
+| 2026-11-30 | `42b40d5` (PR #27) | `scripts/check_demo.py`, `docs/demo-check.md` | Skrypt sprawdzający demo; kod aplikacji bez zmian |
+| 2026-11-30 | `ae82647` (PR #28) | Slajdy `.pptx` i `.pdf`, `docs/presentation.md` | Wersja `v1.0.1` w materiałach prezentacji |
+| 2026-12-01 | `9c05540` (`v1.0.1`, PR #29) | README: prezentowana wersja `v1.0.1` | Tag `v1.0.1`; odbiór ze świeżego klonu: `128 passed`, CLI poprawny i błędny, linki OK ([Release `v1.0.1`](https://github.com/MazutK/UPOSiE---Projekt-informatyczny/releases/tag/v1.0.1)) |
