@@ -186,7 +186,7 @@ prognozę cen i pogody oraz budynek referencyjny (`experiment.md` p. 4, odrzucon
 |---|---|
 | `python -m pytest` | `128 passed, 1 warning` (104 dotychczasowe + 15 logiki + 9 integracyjnych TC-08..TC-11) |
 | `ruff check .` | 4 ostrzeżenia, wszystkie sprzed Lab 7 (`check_data.py`, `check_lab4.py`, `examples/lab4`); pliki Lab 7 bez uwag |
-| Przegląd zmienionego fragmentu (`cli.py`, `finite_float`; podział funkcji, nazwy, wyjątki, zgodność z UC-01) | _(Kacper Mazur: link do komentarza w PR `feature/lab7-test-integracyjny`)_ |
+| Przegląd zmienionego fragmentu (`cli.py`, `finite_float`; podział funkcji, nazwy, wyjątki, zgodność z UC-01) | Kacper Mazur: [przegląd PR #14 (Approve)](https://github.com/MazutK/UPOSiE---Projekt-informatyczny/pull/14#pullrequestreview-6027843257) |
 
 ## 5. Statusy wymagań
 
